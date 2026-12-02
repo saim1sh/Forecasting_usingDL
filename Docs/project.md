@@ -4,7 +4,7 @@ This is the project's entry point. The workflow is CSV upload → historical dat
 
 ## Current status
 
-The frontend is implemented in Next.js App Router using JavaScript, official shadcn/ui components, and Recharts. It includes browser-local CSV inspection, column mapping, a clearly labeled sample forecast walkthrough, and a configurable API adapter. The FastAPI backend and trained model artifacts are not implemented or connected yet. Backend and training structures in these documents remain proposed. See [README](./README.md) for setup and verification details.
+The frontend is implemented in Next.js App Router using JavaScript, official shadcn/ui components, and Recharts. It includes browser-local CSV inspection, column mapping, a clearly labeled sample forecast walkthrough, and a configurable API adapter. The FastAPI backend is implemented under `backend/`, including CSV validation, mapping, temporary storage, capabilities, inference adapters, and export. The uploaded Olist data is prepared in `data/processed/olist_normalized.csv`. All three planned notebooks have been executed, and trained ANN/LSTM/GRU artifacts are available locally in `backend/artifacts/order_count_daily/v1/`. LSTM is the validation-selected deep-learning model; the seasonal-naive baseline has lower MAE than that selected model in this experiment. Notebook/API parity is verified for all models and horizons. The local frontend is configured through `.env.local` to connect to `http://localhost:8000`; run the API to enable real predictions. See [README](./README.md) for setup and verification details.
 
 ## Documentation
 

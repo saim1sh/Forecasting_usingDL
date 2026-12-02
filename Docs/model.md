@@ -57,3 +57,19 @@ The `manifest.json` will contain:
 Revenue/quantity require their own models and scalers. Weekly/monthly forecasting requires training at those intervals and suitable minimum history. Category/product/region support requires approved subset-specific bundles or a shared model trained and validated for those scopes. Filtering an arbitrary series does not make it compatible with a global model.
 
 If artifacts are missing, report readiness status and disable Predict. Never substitute sample results for a failed inference and report success.
+
+## Implemented serving contract
+
+`backend/app/services/inference.py` now discovers trusted bundles and runs recursive inference through the shared transforms in `preprocessing.py`. The exact machine-readable schema is `ArtifactManifest` in `backend/app/schemas.py`, with a non-active example at `backend/artifacts/manifest.example.json`.
+
+Use one active `manifest.json` per target, recording `models` as a mapping from architecture to `file`, `input_shape`, and optional `scaler`. The bundle-level scaler is the default. Set actual training dates, versions, policies, lookback, and validation-selected best model rather than copying the example’s placeholders. Put measured metrics under the `validation` key in `metrics.json`. The executed notebooks now produce actual trained artifacts and measured scores under `backend/artifacts/order_count_daily/v1/`. The `.keras` and `.pkl` binaries are local/gitignored; the manifest and metrics describe the measured run.
+
+The current runtime accepts daily/global bundles, univariate `value` features, recursive 7/14/30-day horizons, and non-negative postprocessing. Revenue requires a matching currency; quantity/revenue remain unavailable without their own compatible artifacts. Weekly/monthly and subset models require additional validated serving support. Missing dependencies or incompatible bundles leave upload validation operational and prediction unavailable. See [API setup](./API.md#model-bundles).
+
+## Executed first experiment
+
+The normalized series spans 2017-02-01 through 2018-07-31 (546 days). Models are fitted on the first 382 days only, with 81 validation days and 83 held-out test days. The 30-day lookback was predeclared; this run is not an exhaustive hyperparameter search. ANN used 51 epochs with best weights from epoch 41; LSTM used 41 epochs with best weights from epoch 31; GRU reached the 60-epoch cap with best weights at epoch 60.
+
+LSTM is selected using validation MAE across 7/14/30-day rolling forecasts. Its mean validation MAE is 37.138 orders and mean test MAE is 57.967 orders. The seasonal-naive baseline achieves 29.789 and 57.121 respectively, so the selected deep-learning model does not improve on baseline MAE. GRU has lower test MAE than LSTM but is not selected using test results. See `metrics.json` for all horizon-specific results.
+
+Serving retains each model’s original training-partition weights; there is no full-history refit hidden behind the evaluation scores. `parity.json` checks all three models at all three horizons against the saved notebook predictions and CSV exports. These are historical Olist experiments, not forecasts for current retail activity.

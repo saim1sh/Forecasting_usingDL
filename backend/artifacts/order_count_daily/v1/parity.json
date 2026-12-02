@@ -1,0 +1,62 @@
+{
+  "models_ready": true,
+  "checked_requests": [
+    {
+      "model": "ann",
+      "horizon": 7,
+      "max_absolute_difference": 0.0,
+      "csv_matches": true
+    },
+    {
+      "model": "ann",
+      "horizon": 14,
+      "max_absolute_difference": 0.0,
+      "csv_matches": true
+    },
+    {
+      "model": "ann",
+      "horizon": 30,
+      "max_absolute_difference": 5.684341886080802e-14,
+      "csv_matches": true
+    },
+    {
+      "model": "lstm",
+      "horizon": 7,
+      "max_absolute_difference": 0.0,
+      "csv_matches": true
+    },
+    {
+      "model": "lstm",
+      "horizon": 14,
+      "max_absolute_difference": 0.0,
+      "csv_matches": true
+    },
+    {
+      "model": "lstm",
+      "horizon": 30,
+      "max_absolute_difference": 2.842170943040401e-14,
+      "csv_matches": true
+    },
+    {
+      "model": "gru",
+      "horizon": 7,
+      "max_absolute_difference": 2.842170943040401e-14,
+      "csv_matches": true
+    },
+    {
+      "model": "gru",
+      "horizon": 14,
+      "max_absolute_difference": 2.842170943040401e-14,
+      "csv_matches": true
+    },
+    {
+      "model": "gru",
+      "horizon": 30,
+      "max_absolute_difference": 2.842170943040401e-14,
+      "csv_matches": true
+    }
+  ],
+  "best_model_resolution": true,
+  "rtol": 1e-05,
+  "atol": 0.0001
+}

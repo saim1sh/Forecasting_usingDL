@@ -1,0 +1,4 @@
+-r requirements.txt
+# Install only when serving trusted trained artifacts; use training-compatible versions.
+tensorflow>=2.16,<2.17
+scikit-learn>=1.6,<1.7

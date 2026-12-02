@@ -42,3 +42,15 @@ next-env.d.ts
 
 # Commit the documented environment template.
 !.env.example
+
+# Python/backend runtime and generated datasets/artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+backend/artifacts/**/*.keras
+backend/artifacts/**/*.pkl
+data/raw/
+data/processed/
+
+.ipynb_checkpoints/

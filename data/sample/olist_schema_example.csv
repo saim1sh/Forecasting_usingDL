@@ -1,0 +1,6 @@
+order_id,date,order_item_id,quantity,revenue,currency,product_id,category,region
+03679d41c590caa3f9f56dfad35bff0a,2017-02-01,1,1,159.00,BRL,2b4ad41f87f5ca9daba350c8f886b729,furniture_decor,MG
+0e659173ebf2a1d39e076be9bd0b2872,2017-02-01,1,1,35.00,BRL,6f26402132b4c218396901cc4cf2804a,sports_leisure,SC
+1308f542d82d3b18c50659be0f12a323,2017-02-01,1,1,104.99,BRL,3ba2b0de14984ce8f072c58be8d701dd,toys,PB
+1be5aa7ace982878dd1d68b4ed258127,2017-02-01,1,1,48.90,BRL,ef23a80c3e7f9c63e9956f6f54b1cf15,perfumery,MG
+204afbf2adcafc867358369a658ea7aa,2017-02-01,1,1,108.00,BRL,969a9ead309cdd6881492b674cbe5433,health_beauty,SP

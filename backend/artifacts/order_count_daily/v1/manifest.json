@@ -1,0 +1,67 @@
+{
+  "version": "v1",
+  "schema_version": "1",
+  "target": "order_count",
+  "interval": "daily",
+  "unit": "orders",
+  "currency": null,
+  "lookback": 30,
+  "min_history": 30,
+  "horizons": [
+    7,
+    14,
+    30
+  ],
+  "feature_order": [
+    "value"
+  ],
+  "models": {
+    "ann": {
+      "file": "ann.keras",
+      "input_shape": [
+        null,
+        30
+      ]
+    },
+    "lstm": {
+      "file": "lstm.keras",
+      "input_shape": [
+        null,
+        30,
+        1
+      ]
+    },
+    "gru": {
+      "file": "gru.keras",
+      "input_shape": [
+        null,
+        30,
+        1
+      ]
+    }
+  },
+  "scaler": "scaler.pkl",
+  "best_model": "lstm",
+  "scope": "global",
+  "supported_filters": [],
+  "training_date_bounds": {
+    "start": "2017-02-01",
+    "end": "2018-02-17"
+  },
+  "preparation_policy": "olist_delivered_purchase_date",
+  "date_convention": "purchase_date_wall_clock",
+  "gap_policy": "zero_if_coverage_confirmed",
+  "inference_strategy": "recursive",
+  "postprocessing": {
+    "clip_min": 0,
+    "round_decimals": null
+  },
+  "library_versions": {
+    "tensorflow": "2.16.2",
+    "keras": "3.10.0",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1"
+  },
+  "metrics_file": "metrics.json"
+}

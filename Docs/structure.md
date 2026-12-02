@@ -1,8 +1,8 @@
-# Proposed file structure
+# Project file structure
 
 [← Project overview](./project.md) · [Frontend](./front-end.md) · [API](./API.md)
 
-Keep the current Next.js repository root rather than nesting a separate frontend project. Create the proposed application structure incrementally during implementation. The frontend folders, UI components, API adapter, and CSV tests are implemented. The backend, notebooks, and data folders remain proposed. All project Markdown files belong in `Docs/`.
+Keep the current Next.js repository root rather than nesting a separate frontend project. Create the proposed application structure incrementally during implementation. The frontend folders, UI components, API adapter, and CSV tests are implemented. The backend, three executed notebooks, prepared data folders, and local trained artifacts are implemented. Raw data lives in `data/raw/`; normalized upload data lives in `data/processed/`. Raw/processed datasets and model/scaler binaries are gitignored, while notebook outputs and compact metrics/manifest files can be versioned. All project Markdown files belong in `Docs/`.
 
 ```text
 forecasting_dl/
@@ -56,6 +56,7 @@ forecasting_dl/
 │   ├── app/
 │   │   ├── main.py            # FastAPI, CORS, lifespan/model loading
 │   │   ├── config.py          # Upload limits, TTL, paths
+│   │   ├── errors.py          # Consistent API error envelope
 │   │   ├── schemas.py         # Request/response validation
 │   │   ├── routes/
 │   │   │   ├── datasets.py
@@ -65,17 +66,35 @@ forecasting_dl/
 │   │       ├── preprocessing.py # Shared notebook/API transforms
 │   │       ├── inference.py
 │   │       └── store.py       # Bounded in-memory TTL cache
-│   ├── artifacts/             # Versioned trusted model bundles
-│   ├── tests/                 # Aggregation, inference, API contracts
-│   └── requirements.txt
+│   ├── artifacts/
+│   │   ├── manifest.example.json # Schema reference
+│   │   └── order_count_daily/v1/
+│   │       ├── ann.keras
+│   │       ├── lstm.keras
+│   │       ├── gru.keras
+│   │       ├── scaler.pkl
+│   │       ├── manifest.json
+│   │       ├── preparation.json # Source audit and dataset lineage
+│   │       ├── metrics.json
+│   │       └── parity.json
+│   ├── tests/                 # Aggregation, inference, API/cache contracts
+│   ├── .env.example
+│   ├── requirements.txt       # Core API dependencies
+│   ├── requirements-dev.txt   # Core plus test dependencies
+│   ├── requirements-ml.txt    # Optional TensorFlow/scaler runtime
+│   ├── requirements-lock.txt  # Core/test dependency snapshot
+│   ├── requirements-training.txt # Notebook and ML dependencies
+│   └── requirements-training-lock.txt # Executed training environment
 ├── notebooks/
 │   ├── 01_prepare_olist.ipynb
 │   ├── 02_train_compare.ipynb
-│   └── 03_evaluate_export.ipynb
+│   ├── 03_evaluate_export.ipynb
+│   ├── workflow.py            # Preparation/training/evaluation helpers
+│   └── run_pipeline.py        # Execute notebooks in the project environment
 ├── data/
 │   ├── raw/                   # Original Olist files; gitignored
-│   ├── processed/             # Prepared CSV; gitignored
-│   └── sample/                # Small anonymous schema example
+│   ├── processed/             # Normalized CSV, daily series, audit, fit history, plots
+│   └── sample/                # Five-row schema example; too short for prediction
 └── public/
 ```
 
