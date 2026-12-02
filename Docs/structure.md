@@ -2,7 +2,7 @@
 
 [← Project overview](./project.md) · [Frontend](./front-end.md) · [API](./API.md)
 
-Keep the current Next.js repository root rather than nesting a separate frontend project. Create the proposed application structure incrementally during implementation. Currently, only the starter application and the Markdown documentation exist. All project Markdown files belong in `Docs/`.
+Keep the current Next.js repository root rather than nesting a separate frontend project. Create the proposed application structure incrementally during implementation. The frontend folders, UI components, API adapter, and CSV tests are implemented. The backend, notebooks, and data folders remain proposed. All project Markdown files belong in `Docs/`.
 
 ```text
 forecasting_dl/
@@ -19,24 +19,38 @@ forecasting_dl/
 ├── app/
 │   ├── layout.js              # Shared root layout: font/theme/header
 │   ├── page.js                # / route: three forecasting sections
+│   ├── history/page.js        # Dataset and prediction history
+│   ├── saved/page.js          # Heart-saved history entries
 │   └── globals.css            # Tailwind and shadcn theme tokens
 ├── components/
 │   ├── ui/                    # Primitives sourced from shadcn
 │   ├── theme-provider.js
 │   ├── site-header.js
+│   ├── history/
+│   │   └── history-list.js    # Shared history and saved listing
 │   └── forecast/
 │       ├── forecasting-tool.js # Client state and request coordination
 │       ├── dataset-upload.js
 │       ├── column-mapping.js
+│       ├── historical-data.js # Historical scope, dates, and validation
+│       ├── date-field.js      # Direct entry and shadcn date picker
 │       ├── forecast-config.js
 │       ├── configuration-summary.js
 │       ├── forecast-result.js
 │       └── forecast-chart.js
+├── hooks/
+│   └── use-forecast-history.js # React subscription and cross-tab updates
 ├── lib/
 │   ├── api.js                 # Fetch and response/error contracts
+│   ├── forecast-history.js   # Bounded browser storage and saved priority
 │   ├── forecast-options.js    # Labels; capability API is authoritative
 │   └── utils.js               # shadcn cn helper
 ├── components.json
+├── tests/
+│   ├── historical-data.test.mjs # Optional dates, crossing, reset, inference
+│   ├── forecast-options.test.mjs # Configuration selection/capability fallback
+│   ├── forecast-history.test.mjs # Persistence, snapshots, favorites, limits
+│   └── dataset.test.mjs       # CSV, aggregation, date, and sample checks
 ├── .env.example               # Frontend API URL placeholder
 ├── backend/
 │   ├── app/

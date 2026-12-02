@@ -53,7 +53,7 @@ A successful response contains:
 - `requested_model`, `resolved_model`, and `artifact_version`.
 - `unit`, `currency`, `interval`, `horizon_steps`, `forecast_start`, and `forecast_end`.
 - `history` and `forecast`, each a list of `{date, value}` objects.
-- `warnings` and stored validation metric metadata; this is not measured accuracy on the uploaded CSV.
+- `warnings` and optional `validation_metrics` containing numeric `mae`/`rmse` from stored validation results; this is not measured accuracy on the uploaded CSV.
 
 Use ISO `YYYY-MM-DD` dates and finite JSON numbers. Start forecasting after the last complete interval remaining after date filtering. Do not fabricate future actual values.
 

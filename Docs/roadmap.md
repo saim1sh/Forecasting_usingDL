@@ -2,6 +2,8 @@
 
 [← Project overview](./project.md) · [File structure](./structure.md)
 
+Current progress: the frontend preview and API adapter are implemented. Lint, CSV/date tests, and a production build pass. Browser interaction checks remain pending because browser access was unavailable. Data preparation, model training, and the FastAPI service remain future work.
+
 ## 1. Establish the data contract
 
 Inspect raw Olist files and define the canonical schema, included statuses, timezone, complete date bounds, and aggregation rules. Create a small sample CSV. Manually verify joins, unique order counts, and item revenue totals.

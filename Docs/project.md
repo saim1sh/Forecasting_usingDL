@@ -4,7 +4,7 @@ This is the project's entry point. The workflow is CSV upload → historical dat
 
 ## Current status
 
-The repository contains a Next.js App Router starter using JavaScript. These documents describe the implementation plan; the frontend, API, and trained models have not been built or connected yet. The file structure is also proposed.
+The frontend is implemented in Next.js App Router using JavaScript, official shadcn/ui components, and Recharts. It includes browser-local CSV inspection, column mapping, a clearly labeled sample forecast walkthrough, and a configurable API adapter. The FastAPI backend and trained model artifacts are not implemented or connected yet. Backend and training structures in these documents remain proposed. See [README](./README.md) for setup and verification details.
 
 ## Documentation
 
@@ -26,11 +26,11 @@ The repository contains a Next.js App Router starter using JavaScript. These doc
 - Artifacts: `.keras` models, trusted `.pkl` scalers, and JSON manifests/metrics.
 - Dataset: one normalized CSV prepared from Olist.
 
-Authentication, user management, an admin panel, a database, dashboard metrics, and a frontend training interface are outside the scope. The API will retain uploads temporarily without permanent upload history.
+Authentication, user management, an admin panel, a database, dashboard metrics, and a frontend training interface are outside the scope. The API will retain uploads temporarily. History and Saved pages keep dataset metadata and forecast snapshots locally in the browser; raw CSV uploads are not retained there.
 
 ## First working version
 
-One `/` page will contain Upload, Configuration, and Result sections. The first task is all-category daily order-count forecasting with 7/14/30-day horizons. ANN, LSTM, and GRU will be compared on the same task. Validation scores will determine the recommended model.
+The `/` page contains Upload, Configuration, and Result sections. `/history` and `/saved` provide browser-local forecast history and favorites under the same shared layout. The first task is all-category daily order-count forecasting with 7/14/30-day horizons. ANN, LSTM, and GRU will be compared on the same task. Validation scores will determine the recommended model.
 
 Quantity, revenue, category/product/region filters, and weekly/monthly options will be enabled only when suitable data **and** compatible model artifacts exist. Having a column and being able to forecast its filtered series reliably are separate requirements.
 
